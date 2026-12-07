@@ -1,0 +1,27 @@
+[project]
+name = "fundmix"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "cvxpy>=1.9.4",
+    "fastapi",
+    "httpx>=0.29.0",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "pdfplumber>=0.11.11",
+    "plotly>=7.2.0",
+    "pydantic",
+    "python-dotenv",
+    "streamlit>=1.68.0",
+    "uvicorn",
+    "yfinance>=1.8.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+   pythonpath = ["."]
+   testpaths = ["tests"]

@@ -181,12 +181,17 @@ The official SRRI is also normalised using portfolio-manager judgement. UCITS re
 ## Installation and usage
 
 ```bash
+## Installation
+
+FundMix uses [uv](https://docs.astral.sh/uv/) to manage its environment.
+
+```bash
 git clone https://github.com/JorgedDios/FundMix.git
 cd FundMix
-
-python -m venv .venv
-source .venv/bin/activate        # Windows: .\.venv\Scripts\activate
-pip install -r requirements.txt
+uv sync                        # creates .venv with the exact versions in uv.lock
+uv run streamlit run app.py    # starts the app
+uv run pytest                  # runs the tests
+```
 ```
 
 Build the database from the Golden Record:
