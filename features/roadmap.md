@@ -40,7 +40,9 @@ Esta es la zona de trabajo activa. Las *features* actuales deben enfocarse exclu
 - **Iniciativas:**
   - **(Feature 001 - ✅ Completada · 2026-07-25):** Integración del protocolo MCP para consultar métricas públicas fiables (TER, AUM, Volatilidad, SRRI) directamente desde el servidor del bróker y volcarlas al CSV local. Universo inicial cargado: **64 fondos** en `FundMix.db` (RV/RF/Monetario/Alternativo enrutados por la Convención Dinámica; 2 filas fantasma en blanco pendientes de ISIN). Hotfix arquitectónico incluido: columna `Expo_Alt` + restricción dura `max_alt_weight` en el motor y KPI en la UI.
   - **(Feature 002 - ✅ Completada · 2026-07-30):** Extracción automatizada de datos complejos (Geografía Pura, Duración de bonos, Calidad Crediticia real) mediante análisis de Factsheets oficiales en PDF. Pipeline en dos fases sin API de pago (`skills/procesar_pdfs.py`: `extract` → el agente lee los `.txt` condensados → `apply`), con condensación de documentos al 20% y validación de coherencia sobre la fila resultante. **86 factsheets procesados, 1.467 celdas escritas, 0 violaciones de Data Shielding.** Universo: **89 fondos**. Herramientas auxiliares: `limpiar_csv.py` (reparación estructural), `fix_geografia.py` (bypass acotado y auditado del blindaje) y `rellenar_manual.py` (relleno asistido por consola).
-  - **(Feature 003 - 📋 Planificada):** **Enriquecimiento Web.** Ver detalle abajo.
+  - **(Feature 003 - Descartada):** **Enriquecimiento Web.** Ver detalle abajo. DESCARTADA.
+  **(Feature 004 - En curso):** Esqueleto de la capa de IA y migración a uv.
+- **Idea futura:** guardar el JSON bruto de la extracción (valor, página, confianza, evidencia) en una capa documental, separada de la tabla validada en SQLite.
 
 #### Feature 003: Enriquecimiento Web (scraping de geografía y sectores)
 
@@ -49,6 +51,8 @@ Esta es la zona de trabajo activa. Las *features* actuales deben enfocarse exclu
 - **Fuentes candidatas:** Morningstar (ficha del fondo por ISIN), Yahoo Finance (`yfinance`, ya en `requirements.txt`) o el propio MCP del bróker si expone estos desgloses.
 - **Restricciones heredadas de la Constitución:** el principio *Boutique Quant* dice explícitamente que preferimos carecer de un dato antes que "raspar HTML inestable". Por tanto la feature debe: (a) fijar la fuente por ISIN y registrarla en el CSV o en un log de procedencia, (b) validar cada extracción contra los rangos y sumas del pipeline actual, y (c) **reutilizar el Data Shielding y el guard de coherencia de fila ya implementados** en `skills/procesar_pdfs.py` en lugar de reescribirlos.
 - **Riesgo principal:** el scraping se rompe en silencio cuando cambia el HTML. Necesita una prueba canario que falle ruidosamente si la estructura cambia, antes de escribir nada en el Golden Record.
+
+FEATURE DESCARTADA: El scrapping no era fiable (protección anti-bot y cobertura incompleta); los huecos se rellenan a mano con auditar_huecos.py y relllenar_manual.py.
 
 ---
 
