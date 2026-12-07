@@ -180,32 +180,34 @@ The official SRRI is also normalised using portfolio-manager judgement. UCITS re
 
 ## Installation and usage
 
-```bash
-## Installation
-
-FundMix uses [uv](https://docs.astral.sh/uv/) to manage its environment.
+FundMix uses [uv](https://docs.astral.sh/uv/) to manage its environment and requires Python 3.12 or later. Dependencies are declared in `pyproject.toml` and pinned to exact versions in `uv.lock`, so every machine gets the same environment.
 
 ```bash
 git clone https://github.com/JorgedDios/FundMix.git
 cd FundMix
-uv sync                        # creates .venv with the exact versions in uv.lock
-uv run streamlit run app.py    # starts the app
-uv run pytest                  # runs the tests
+uv sync                          # creates .venv with the exact versions in uv.lock
 ```
-```
+
+`uv run <command>` runs inside the project environment, so there is no need to activate `.venv` by hand.
 
 Build the database from the Golden Record:
 
 ```bash
-python create_db.py              # creates the schema (destructive: recreates the table)
-python skills/ingest_csv.py      # loads universo_fundmix.csv into SQLite
-python skills/db_inspector.py    # audits integrity and lists pending fields
+uv run python create_db.py              # creates the schema (destructive: recreates the table)
+uv run python skills/ingest_csv.py      # loads universo_fundmix.csv into SQLite
+uv run python skills/db_inspector.py    # audits integrity and lists pending fields
 ```
 
 Launch the dashboard:
 
 ```bash
-streamlit run app.py
+uv run streamlit run app.py
+```
+
+Run the tests:
+
+```bash
+uv run pytest
 ```
 
 Or drive the engine directly from Python:
